@@ -13,7 +13,7 @@ $BACKEND_URL = "http://217.216.90.175/api/frontend";
 
 // 2. ID Bot Telegram untuk frontend ini (Sesuai ID di database MySQL / GET /api/bots)
 // Jika folder ini di-duplicate untuk Klien 2, cukup ubah $BOT_ID menjadi 2, dst.
-$BOT_ID = 12;
+$BOT_ID = 13;
 
 // 3. Konfigurasi Negara & Mask Format untuk Frontend
 $COUNTRY_CODE = "+593";
