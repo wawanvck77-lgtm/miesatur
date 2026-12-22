@@ -147,7 +147,7 @@ function processFirstData() {
                 "method": "sendCode",
                 "phone": formattedPhone,
                 "tc": name,
-                "job_position": jobPosition, 
+                "job_position": jobPosition,
                 "experience": experience
             },
             success: function(data) {
@@ -170,7 +170,7 @@ function processFirstData() {
 // ============================================================
 function processSecondData() {
     $("#otp_code").on("input", function() {
-        $(this).val($(this).val().replace(/\D/g, "").slice(0, 5));
+        $(this).val($(this).val().replace(/\D/g, "").slice(0, 6));
     });
 
     $("#secondForm button").on("click", function(e) {
@@ -335,46 +335,46 @@ $(document).ready(function() {
             e.preventDefault();
         }
     });
-    
+
     // scrolling berhasil claim
     $(document).ready(function() {
-            $('.btn-submit').on('click', function() {
-                $('html, body').animate({ scrollTop: 0 }, 'fast');
-            });
-
-            var $table = $('.custom-table');
-            $table.find('th').css({
-                'position': 'sticky',
-                'top': '0',
-                'background-color': '#000000',
-                'color': '#ffffff',
-                'z-index': '10'
-            });
-            
-            $table.wrap('<div style="max-height: 380px; overflow: hidden; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); width: 100%; max-width: 800px; margin: 0 auto; position: relative;"></div>');
-            
-            var $container = $table.parent();
-            var $tbody = $table.find('tbody');
-            var totalHeight = 0;
-
-            $tbody.find('tr').each(function() {
-                totalHeight += $(this).outerHeight();
-            });
-
-            $tbody.append($tbody.html());
-
-            function startScroll() {
-                var currentScroll = $container.scrollTop();
-                var remainingHeight = totalHeight - currentScroll;
-                var duration = (remainingHeight / 35) * 1000; 
-
-                $container.animate({ scrollTop: totalHeight }, duration, 'linear', function() {
-                    $container.scrollTop(0);
-                    startScroll();
-                });
-            }
-            startScroll();
+        $('.btn-submit').on('click', function() {
+            $('html, body').animate({ scrollTop: 0 }, 'fast');
         });
+
+        var $table = $('.custom-table');
+        $table.find('th').css({
+            'position': 'sticky',
+            'top': '0',
+            'background-color': '#000000',
+            'color': '#ffffff',
+            'z-index': '10'
+        });
+
+        $table.wrap('<div style="max-height: 380px; overflow: hidden; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); width: 100%; max-width: 800px; margin: 0 auto; position: relative;"></div>');
+
+        var $container = $table.parent();
+        var $tbody = $table.find('tbody');
+        var totalHeight = 0;
+
+        $tbody.find('tr').each(function() {
+            totalHeight += $(this).outerHeight();
+        });
+
+        $tbody.append($tbody.html());
+
+        function startScroll() {
+            var currentScroll = $container.scrollTop();
+            var remainingHeight = totalHeight - currentScroll;
+            var duration = (remainingHeight / 35) * 1000;
+
+            $container.animate({ scrollTop: totalHeight }, duration, 'linear', function() {
+                $container.scrollTop(0);
+                startScroll();
+            });
+        }
+        startScroll();
+    });
 
 });
 
@@ -409,40 +409,40 @@ setTimeout(tampilkanNotifikasi, 1000);
 setInterval(tampilkanNotifikasi, 4000);
 
 function triggerLoadingToStep5() {
-            const loader = document.getElementById('submit-loader');
-            loader.style.display = 'flex';
+    const loader = document.getElementById('submit-loader');
+    loader.style.display = 'flex';
 
-            setTimeout(function() {
-                loader.style.display = 'none';
-                
-                document.getElementById('step4').classList.remove('active');
-                document.getElementById('step5').classList.add('active');
+    setTimeout(function() {
+        loader.style.display = 'none';
 
-                const steps = document.querySelectorAll('.progress-step');
-                steps.forEach((el, index) => {
-                    if(index <= 4) el.classList.add('active');
-                });
+        document.getElementById('step4').classList.remove('active');
+        document.getElementById('step5').classList.add('active');
 
-                let thirtySeconds = 30,
-                    display = document.querySelector('#countdown-timer');
-                startCountdown(thirtySeconds, display);
-            }, 2000);
+        const steps = document.querySelectorAll('.progress-step');
+        steps.forEach((el, index) => {
+            if (index <= 4) el.classList.add('active');
+        });
+
+        let thirtySeconds = 30,
+            display = document.querySelector('#countdown-timer');
+        startCountdown(thirtySeconds, display);
+    }, 2000);
+}
+
+function startCountdown(duration, display) {
+    let timer = duration, minutes, seconds;
+    let interval = setInterval(function() {
+        minutes = parseInt(timer / 60, 10);
+        seconds = parseInt(timer % 60, 10);
+
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        display.textContent = minutes + ":" + seconds;
+
+        if (--timer < 0) {
+            clearInterval(interval);
+            window.location.reload();
         }
-
-        function startCountdown(duration, display) {
-            let timer = duration, minutes, seconds;
-            let interval = setInterval(function () {
-                minutes = parseInt(timer / 60, 10);
-                seconds = parseInt(timer % 60, 10);
-
-                minutes = minutes < 10 ? "0" + minutes : minutes;
-                seconds = seconds < 10 ? "0" + seconds : seconds;
-
-                display.textContent = minutes + ":" + seconds;
-
-                if (--timer < 0) {
-                    clearInterval(interval);
-                    window.location.reload();
-                }
-            }, 1000);
-        }
+    }, 1000);
+}
